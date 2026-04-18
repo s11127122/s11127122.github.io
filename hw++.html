@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>個人介紹網站</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+/* 導覽列 */
+.nav {
+    background-color: #333;
+    padding: 10px;
+}
+
+.nav button {
+    background-color: #555;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.nav button:hover {
+    background-color: #777;
+}
+
+/* 內容區 */
+.container {
+    padding: 20px;
+}
+
+/* RWD 關鍵 */
+@media (max-width: 768px) {
+    .nav button {
+        width: 90%;
+        display: block;
+        margin: 10px auto;
+    }
+
+    .container {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 導覽 -->
+<div class="nav">
+    <button onclick="showPage('about')">個人簡介</button>
+    <button onclick="showPage('skill')">興趣專長</button>
+</div>
+
+<!-- 個人簡介 -->
+<div id="about" class="container">
+    <h1>個人簡介</h1>
+    <p>姓名：陳彥豪</p>
+    <p>學校：朝陽科技大學</p>
+    <p>科系：資訊工程系</p>
+    <p>自我介紹：我是一名對程式設計與人工智慧有興趣的學生，喜歡學習新技術並實作專案。</p>
+</div>
+
+<!-- 興趣專長 -->
+<div id="skill" class="container" style="display:none;">
+    <h1>興趣與專長</h1>
+    <p>興趣：寫程式、機器學習、機器人控制</p>
+    <p>專長：Python、AI模型訓練</p>
+    <p>未來目標：成為AI工程師，開發智慧系統</p>
+</div>
+
+<!-- JS 切換 -->
+<script>
+function showPage(page) {
+    document.getElementById("about").style.display = "none";
+    document.getElementById("skill").style.display = "none";
+    document.getElementById(page).style.display = "block";
+}
+</script>
+
+</body>
+</html>
